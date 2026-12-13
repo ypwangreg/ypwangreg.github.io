@@ -1,8 +1,118 @@
-<html>
-<!--style src='index.css'></style-->
-<link rel="stylesheet" href='index.css'/>
-<body><p>
-<a href="H/h.html" >H</a><a href="E/e.html">e</a><a href="l/">l</a><a href="l?cpu=x86">l</a>o<a href=",/,.html">,</a> Github</p>
-<canvas id='index-screen'></canvas></body>
-<script src='index.js'></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ypwangreg — Systems &amp; Web Experiments</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar expanded-only">
+      <a class="brand" href="./">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ypwangreg.github.io</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#canvas-lab">Canvas</a>
+        <a href="#experiments">Experiments</a>
+        <a href="https://github.com/ypwangreg" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow expanded-only">Personal Sandbox &amp; Browser Labs</p>
+        <h1 class="hero-title" aria-label="Hello, GitHub">
+          <a href="H/h.html" data-egg="h">H</a><a href="E/e.html" data-egg="e">e</a><a href="l/" data-egg="l1">l</a><a href="l?cpu=x86" data-egg="l2">l</a><a href="O/o.html" data-egg="o">o</a><a href=",/,.html" data-egg="comma">,</a>
+          <span>GitHub</span>
+        </h1>
+        <p class="hero-subtitle expanded-only">
+          A collection of browser-based emulators, WebGL shaders, and interactive canvas experiments.
+          You discovered every hidden link in <em>Hello,</em> to unlock the full lab.
+        </p>
+      </section>
+
+      <section id="canvas-lab" class="panel" aria-label="Interactive Bouncing Ball Canvas">
+        <div class="panel-header expanded-only">
+          <div class="panel-title-group">
+            <span class="panel-title">Generative Trail Canvas</span>
+            <span id="canvas-status" class="status-badge">Running · 0 / —</span>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-color-mode" class="btn btn-secondary" type="button">Color: Rainbow</button>
+            <button id="btn-toggle" class="btn btn-secondary" type="button">Pause</button>
+            <button id="btn-reset" class="btn btn-primary" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="index-screen" width="1200" height="600"></canvas>
+        </div>
+        <div class="panel-footer expanded-only">
+          <span>Tip: Click anywhere on the canvas to give the ball a new impulse.</span>
+        </div>
+      </section>
+
+      <section id="experiments" class="experiments expanded-only">
+        <div class="section-header">
+          <h2>Experiments</h2>
+          <p>Interactive demos hosted in this repository</p>
+        </div>
+        <div class="grid">
+          <a class="card" href="l/">
+            <div class="card-tag">Emulator · RISC-V 64</div>
+            <h3>JSLinux (RISC-V)</h3>
+            <p>Full Linux environment running directly in your browser on an emulated 64-bit RISC-V processor.</p>
+            <span class="card-link">Launch terminal &rarr;</span>
+          </a>
+
+          <a class="card" href="l?cpu=x86">
+            <div class="card-tag">Emulator · x86</div>
+            <h3>JSLinux (x86)</h3>
+            <p>Classic x86 Linux virtual machine compiled to WebAssembly with file upload and terminal support.</p>
+            <span class="card-link">Launch terminal &rarr;</span>
+          </a>
+
+          <a class="card" href="E/e.html">
+            <div class="card-tag">WebGL · GLSL</div>
+            <h3>MathBox — 133.7 FM</h3>
+            <p>Real-time GLSL fragment shader pipeline featuring rotational feedback and temporal blur.</p>
+            <span class="card-link">Open visualizer &rarr;</span>
+          </a>
+
+          <a class="card" href="H/h.html">
+            <div class="card-tag">DOM · Canvas</div>
+            <h3>Draggable Canvas Lab</h3>
+            <p>Interactive floating window experiment combining draggable DOM containers with HTML5 canvas.</p>
+            <span class="card-link">Open sandbox &rarr;</span>
+          </a>
+
+          <a class="card" href="O/o.html">
+            <div class="card-tag">Three.js · 3D</div>
+            <h3>3D Bouncing Ball</h3>
+            <p>Interactive 3D physics trajectory with rainbow/energy trail modes and OrbitControls.</p>
+            <span class="card-link">Open 3D view &rarr;</span>
+          </a>
+
+          <a class="card" href=",/,.html">
+            <div class="card-tag">Reference · Comma</div>
+            <h3>Openpilot</h3>
+            <p>Snapshot and direct link to comma.ai's open-source driver assistance project.</p>
+            <span class="card-link">View page &rarr;</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer expanded-only">
+      <span>ypwangreg.github.io</span>
+      <div class="footer-links">
+        <button id="btn-collapse" class="link-btn" type="button">Return to simple mode</button>
+        <a href="https://github.com/ypwangreg/ypwangreg.github.io" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="index.js"></script>
+</body>
 </html>

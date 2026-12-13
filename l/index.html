@@ -1,27 +1,90 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <title>JSLinux</title>
-  <link href="style.css" type="text/css" rel="stylesheet"/>
-<style>
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSLinux — Desktop</title>
+  <link rel="stylesheet" href="../desktop.css">
 </head>
 <body>
-<div id="term_wrap">
-  <div id="term_container">
+  <div class="desktop" id="desktop">
+    <header class="menubar">
+      <div class="menubar-left">
+        <button id="start-btn" class="start-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="start-logo" aria-hidden="true">l</span>
+          <span>JSLinux</span>
+        </button>
+        <div id="start-menu" class="start-menu" role="menu" hidden>
+          <button type="button" class="menu-item" data-action="open" role="menuitem">Open Terminal</button>
+          <button type="button" class="menu-item" data-action="minimize" role="menuitem">Minimize Window</button>
+          <button type="button" class="menu-item" data-action="maximize" role="menuitem">Toggle Maximize</button>
+          <button type="button" class="menu-item" data-action="reset-pos" role="menuitem">Center Window</button>
+          <div class="menu-divider" role="separator"></div>
+          <a class="menu-item" href="../" role="menuitem">Back to Home</a>
+        </div>
+        <span class="menubar-app-name" id="arch-label">RISC-V 64</span>
+      </div>
+      <div class="menubar-right">
+        <span id="menubar-clock" class="menubar-clock"></span>
+      </div>
+    </header>
+
+    <main class="desktop-area" id="desktop-area">
+      <button id="desktop-icon" class="desktop-icon" type="button" hidden aria-label="JSLinux terminal icon. Double click to open.">
+        <span class="icon-badge" aria-hidden="true">
+          <span class="icon-orbit"></span>
+          <span class="icon-letter">&gt;_</span>
+        </span>
+        <span class="icon-label">JSLinux</span>
+      </button>
+
+      <section class="mac-window" role="dialog" aria-label="JSLinux Terminal">
+        <div class="window-titlebar">
+          <div class="traffic-lights" aria-label="Window controls">
+            <button id="btn-close" class="traffic-btn close" type="button" title="Close" aria-label="Close window">
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <button id="btn-minimize" class="traffic-btn minimize" type="button" title="Minimize" aria-label="Minimize window">
+              <span aria-hidden="true">&minus;</span>
+            </button>
+            <button id="btn-maximize" class="traffic-btn maximize" type="button" title="Maximize" aria-label="Maximize window">
+              <span aria-hidden="true">+</span>
+            </button>
+          </div>
+          <div class="window-title" id="win-title">JSLinux &mdash; RISC-V 64</div>
+          <div class="titlebar-spacer" aria-hidden="true"></div>
+        </div>
+        <div class="window-body">
+          <iframe id="jslinux-frame" class="window-frame" src="app.html" title="JSLinux Terminal"></iframe>
+        </div>
+      </section>
+    </main>
+
+    <div class="dock-wrap" aria-label="Dock">
+      <div class="dock">
+        <a class="dock-item" href="../" title="Home">
+          <span class="dock-glyph">&#8962;</span>
+        </a>
+        <button id="dock-app" class="dock-item active" type="button" title="JSLinux">
+          <span class="dock-glyph">&gt;_</span>
+          <span class="dock-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
   </div>
-  <div>
-    <textarea id="term_paste" cols="10" rows="1" autocorrect="off">Paste Here</textarea>
-    <label>
-      <img title="Upload files" src="images/upload-icon.png"><input type="file" id="files" multiple onchange="on_update_files(this.files)">
-    </label>
-    <progress id="net_progress">
-    </progress>
-  </div>
-</div>
-<script type="text/javascript" src="term.js"></script>
-<script type="text/javascript" src="jslinux.js"></script>
-<div id="copyright">&copy; 2017-2019 Fabrice Bellard</div>
+
+  <script>
+    ;(function () {
+      var frame = document.getElementById('jslinux-frame')
+      if (frame && window.location.search) {
+        frame.src = 'app.html' + window.location.search
+        if (window.location.search.indexOf('x86') !== -1) {
+          document.getElementById('arch-label').textContent = 'x86'
+          document.getElementById('win-title').innerHTML = 'JSLinux &mdash; x86'
+        }
+      }
+    })()
+  </script>
+  <script src="../desktop.js"></script>
 </body>
 </html>

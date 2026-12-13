@@ -1,3 +1,80 @@
-<html>
-<body><a target="_blank" rel="noopener noreferrer" href="https://github.com/commaai/openpilot"><img src=",.png" alt="" style="max-width: 100%;"></a></body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>, — Openpilot</title>
+  <link rel="stylesheet" href="../desktop.css">
+</head>
+<body>
+  <div class="desktop" id="desktop">
+    <header class="menubar">
+      <div class="menubar-left">
+        <button id="start-btn" class="start-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="start-logo" aria-hidden="true">,</span>
+          <span>Comma Page</span>
+        </button>
+        <div id="start-menu" class="start-menu" role="menu" hidden>
+          <button type="button" class="menu-item" data-action="open" role="menuitem">Open Openpilot</button>
+          <button type="button" class="menu-item" data-action="minimize" role="menuitem">Minimize Window</button>
+          <button type="button" class="menu-item" data-action="maximize" role="menuitem">Toggle Maximize</button>
+          <button type="button" class="menu-item" data-action="reset-pos" role="menuitem">Center Window</button>
+          <div class="menu-divider" role="separator"></div>
+          <a class="menu-item" href="../" role="menuitem">Back to Home</a>
+        </div>
+        <span class="menubar-app-name">Openpilot</span>
+      </div>
+      <div class="menubar-right">
+        <span id="menubar-clock" class="menubar-clock"></span>
+      </div>
+    </header>
+
+    <main class="desktop-area" id="desktop-area">
+      <button id="desktop-icon" class="desktop-icon" type="button" hidden aria-label="Openpilot application icon. Double click to open.">
+        <span class="icon-badge" aria-hidden="true">
+          <span class="icon-orbit"></span>
+          <span class="icon-letter">,</span>
+        </span>
+        <span class="icon-label">Openpilot</span>
+      </button>
+
+      <section class="mac-window" role="dialog" aria-label="Openpilot">
+        <div class="window-titlebar">
+          <div class="traffic-lights" aria-label="Window controls">
+            <button id="btn-close" class="traffic-btn close" type="button" title="Close" aria-label="Close window">
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <button id="btn-minimize" class="traffic-btn minimize" type="button" title="Minimize" aria-label="Minimize window">
+              <span aria-hidden="true">&minus;</span>
+            </button>
+            <button id="btn-maximize" class="traffic-btn maximize" type="button" title="Maximize" aria-label="Maximize window">
+              <span aria-hidden="true">+</span>
+            </button>
+          </div>
+          <div class="window-title">comma.ai / openpilot</div>
+          <div class="titlebar-spacer" aria-hidden="true"></div>
+        </div>
+        <div class="window-body window-body-scroll">
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/commaai/openpilot">
+            <img src=",.png" alt="comma.ai openpilot" style="max-width:100%;max-height:100%;border-radius:8px;display:block;">
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <div class="dock-wrap" aria-label="Dock">
+      <div class="dock">
+        <a class="dock-item" href="../" title="Home">
+          <span class="dock-glyph">&#8962;</span>
+        </a>
+        <button id="dock-app" class="dock-item active" type="button" title="Openpilot">
+          <span class="dock-glyph">,</span>
+          <span class="dock-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../desktop.js"></script>
+</body>
 </html>
